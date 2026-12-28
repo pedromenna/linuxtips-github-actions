@@ -1,0 +1,28 @@
+name: Arquivo compartilhados
+
+on:
+  workflow_dispatch:
+    branches:
+    - main
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Confere versao ubuntu
+      run: cat /etc/os-release
+      
+    - name: Exibir mensagem
+      run: echo "LinuxTips curso github actions" > mensagem.txt
+
+    - name: Le conteudo
+      run: cat mensagem.txt
+
+  job2:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Confere versao ubuntu
+      run: cat /etc/os-release
+
+    - name: Le conteudo
+      run: cat mensagem.txt
