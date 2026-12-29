@@ -18,11 +18,10 @@ jobs:
     - name: Exibir imagens docker
       run: docker images
 
-    - name: Docker Scout
-      id: docker-scout
-      uses: docker/scout-action@v1
+    - name: Scan Docker Image
+      uses: aquasecurity/trivy-action@master
       with:
-        image: ${{ inputs.docker-image }}
-        command: cves,recommendations,compare
-        ignore-base: true
-        only-fixed: true
+        image-ref: ${{ inputs.docker-image }}
+        format: table
+        severity: 'HIGH,CRITICAL'
+        exit-code: '0'
