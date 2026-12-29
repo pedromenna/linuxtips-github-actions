@@ -10,7 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Docker pull
+      env:
+        DOCKER-IMAGE: ${{ inputs.docker-image}}
       run:  docker image pull $DOCKER-IMAGE
+      
       
     - name: Exibir imagens docker
       run: docker images -A
