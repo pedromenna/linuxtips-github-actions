@@ -16,4 +16,4 @@ jobs:
       
       
     - name: Exibir imagens docker
-      run: docker images -A
+      run: docker images
