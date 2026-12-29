@@ -3,14 +3,14 @@ name: Workflow docker
 on:
   workflow_dispatch:
     inputs:
-      docker-image: { type: string, default: true } 
+      docker-image: { type: string } 
 
 jobs:
   dockerbuild:
     runs-on: ubuntu-latest
     steps:
     - name: Docker pull
-      run:  docker image pull ${docker-image}
+      run:  docker image pull $DOCKER-IMAGE
       
     - name: Exibir imagens docker
       run: docker images -A
