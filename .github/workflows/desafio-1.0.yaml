@@ -11,8 +11,8 @@ jobs:
     steps:
     - name: Docker pull
       env:
-        DOCKER-IMAGE: ${{ inputs.docker-image}}
-      run:  docker image pull $DOCKER-IMAGE
+        DOCKER_IMAGE: ${{ inputs.docker-image}}
+      run:  docker image pull $DOCKER_IMAGE
       
       
     - name: Exibir imagens docker
