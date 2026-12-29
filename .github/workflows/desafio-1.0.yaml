@@ -24,7 +24,5 @@ jobs:
       with:
         image: ${{ inputs.docker-image }}
         command: cves,recommendations,compare
-        to-latest: true
         ignore-base: true
-        ignore-unchanged: true
         only-fixed: true
